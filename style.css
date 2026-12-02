@@ -63,3 +63,20 @@ body {
   button:hover {
     background-color: #2a5aa8;
   }
+  tr:nth-child(even) td {
+    background-color: #f7f9fc;
+  }
+  
+  tr:hover td {
+    background-color: #eaf1fb;
+  }
+  
+  input:focus {
+    outline: 2px solid #2a5aa8;
+  }
+  
+  @media (max-width: 700px) {
+    .layout {
+      flex-direction: column;
+    }
+  }
