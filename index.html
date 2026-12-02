@@ -7,45 +7,54 @@
   <body>
     <h1>Stock and Billing App</h1>
     <p>My first page.</p>
-    <h2>Products</h2>
-    <table>
-      <tr>
-        <th>Name</th>
-        <th>Price</th>
-        <th>Stock</th>
-      </tr>
-      <tr>
-        <td>Pen</td>
-        <td>10</td>
-        <td>50</td>
-      </tr>
-      <tr>
-        <td>Notebook</td>
-        <td>40</td>
-        <td>25</td>
-      </tr>
-      <tr>
-        <td>Pencil</td>
-        <td>10</td>
-        <td>30</td>
-      </tr>
-    </table>
-    <h2>Add Product</h2>
-    <form>
-      <label for="name">Name:</label><br>
-      <input type="text" id="name" placeholder="e.g. Eraser"><br><br>
 
-      <label for="price">Selling price:</label><br>
-      <input type="number" id="price"><br><br>
+    <div class="layout">
 
-      <label for="cost">Cost price:</label><br>
-      <input type="number" id="cost"><br><br>
+      <div class="card">
+        <h2>Products</h2>
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Price</th>
+            <th>Stock</th>
+          </tr>
+          <tr>
+            <td>Pen</td>
+            <td>10</td>
+            <td>50</td>
+          </tr>
+          <tr>
+            <td>Notebook</td>
+            <td>40</td>
+            <td>25</td>
+          </tr>
+          <tr>
+            <td>Pencil</td>
+            <td>10</td>
+            <td>30</td>
+          </tr>
+        </table>
+      </div>
 
-      <label for="stock">Stock:</label><br>
-      <input type="number" id="stock"><br><br>
+      <div class="card">
+        <h2>Add Product</h2>
+        <form>
+          <label for="name">Name:</label><br>
+          <input type="text" id="name" placeholder="e.g. Eraser"><br><br>
 
-      <button type="button">Add</button>
-    </form>
+          <label for="price">Selling price:</label><br>
+          <input type="number" id="price"><br><br>
+
+          <label for="cost">Cost price:</label><br>
+          <input type="number" id="cost"><br><br>
+
+          <label for="stock">Stock:</label><br>
+          <input type="number" id="stock"><br><br>
+
+          <button type="button">Add</button>
+        </form>
+      </div>
+
+    </div>
   </body>
 </html>
-

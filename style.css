@@ -26,3 +26,40 @@ body {
     background-color: #1a3c6e;
     color: white;
   } 
+  .layout {
+    display: flex;
+    gap: 30px;
+    align-items: flex-start;
+  }
+  
+  .card {
+    background-color: white;
+    padding: 20px;
+    border-radius: 8px;
+    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+  }
+  
+  .card h2 {
+    margin-top: 0;
+  }
+  
+  input {
+    padding: 8px;
+    width: 200px;
+    border: 1px solid #cccccc;
+    border-radius: 4px;
+  }
+  
+  button {
+    background-color: #1a3c6e;
+    color: white;
+    border: none;
+    padding: 10px 24px;
+    border-radius: 4px;
+    font-size: 16px;
+    cursor: pointer;
+  }
+  
+  button:hover {
+    background-color: #2a5aa8;
+  }
