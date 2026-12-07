@@ -230,7 +230,7 @@ function showCart() {
     body.innerHTML = "";
   
     for (const c of cart) {
-      body.innerHTML += `<tr><td>${c.name}</td><td>${c.price}</td><td>${c.quantity}</td><td>${c.price * c.quantity}</td></tr>`;
+        body.innerHTML += `<tr><td>${c.name}</td><td>${c.price}</td><td>${c.quantity}</td><td>${c.price * c.quantity}</td><td><button class="small-btn" onclick="removeLine('${c.code}')">Remove 1</button></td></tr>`;
     }
   
     document.getElementById("cartTotalText").textContent = "Total: " + cartTotal();
@@ -291,3 +291,8 @@ function showReceipt(bill) {
   }
   
   document.getElementById("confirmBtn").addEventListener("click", handleConfirm);
+  // ===== DAY 22: REMOVE FROM CART =====
+function removeLine(code) {
+    removeFromCart(code);
+    showCart();
+  }
