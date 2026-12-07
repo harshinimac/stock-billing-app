@@ -1,5 +1,5 @@
 // ===== DATA =====
-const products = [
+let products = [
     { code: "P001", name: "Pen", price: 10, cost: 6, stock: 50 },
     { code: "P002", name: "Notebook", price: 40, cost: 28, stock: 25 },
     { code: "P003", name: "Pencil", price: 10, cost: 5, stock: 30 },
@@ -9,7 +9,31 @@ const products = [
   let cart = [];
   let sales = [];
 let nextBillNo = 1;
+  // ===== SAVE AND LOAD =====
+function saveData() {
+    localStorage.setItem("products", JSON.stringify(products));
+    localStorage.setItem("sales", JSON.stringify(sales));
+    localStorage.setItem("nextBillNo", String(nextBillNo));
+  }
   
+  function loadData() {
+    const savedProducts = localStorage.getItem("products");
+    if (savedProducts !== null) {
+      products = JSON.parse(savedProducts);
+    }
+  
+    const savedSales = localStorage.getItem("sales");
+    if (savedSales !== null) {
+      sales = JSON.parse(savedSales);
+    }
+  
+    const savedBillNo = localStorage.getItem("nextBillNo");
+    if (savedBillNo !== null) {
+      nextBillNo = Number(savedBillNo);
+    }
+  }
+  
+  loadData();
   // ===== FUNCTIONS =====
   function findProduct(code) {
     for (const p of products) {
@@ -189,7 +213,8 @@ function addProduct() {
   
     const code = "P" + String(products.length + 1).padStart(3, "0");
     products.push({ code: code, name: name, price: price, cost: cost, stock: stock });
-  
+    
+  saveData();
     showProducts();
   showSummary();
     document.getElementById("name").value = "";
@@ -255,6 +280,7 @@ function showReceipt(bill) {
     }
   
     confirmBill();
+    saveData();
     const bill = sales[sales.length - 1];
   
     showReceipt(bill);
