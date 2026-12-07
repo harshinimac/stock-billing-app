@@ -23,8 +23,7 @@ let nextBillNo = 1;
   function addToCart(code) {
     const product = findProduct(code);
     if (product === null) {
-      console.log("Unknown code: " + code);
-      return;
+      return "Unknown code: " + code;
     }
   
     let item = null;
@@ -40,8 +39,7 @@ let nextBillNo = 1;
     }
   
     if (inCart + 1 > product.stock) {
-      console.log("Not enough stock for " + product.name);
-      return;
+      return "Not enough stock for " + product.name;
     }
   
     if (item === null) {
@@ -49,6 +47,8 @@ let nextBillNo = 1;
     } else {
       item.quantity = item.quantity + 1;
     }
+  
+    return "";
   }
   function removeFromCart(code) {
     for (let i = 0; i < cart.length; i++) {
@@ -199,3 +199,69 @@ function addProduct() {
   }
   
   document.getElementById("addBtn").addEventListener("click", addProduct);
+  // ===== DAY 19: SCAN AND CART =====
+function showCart() {
+    const body = document.getElementById("cartRows");
+    body.innerHTML = "";
+  
+    for (const c of cart) {
+      body.innerHTML += `<tr><td>${c.name}</td><td>${c.price}</td><td>${c.quantity}</td><td>${c.price * c.quantity}</td></tr>`;
+    }
+  
+    document.getElementById("cartTotalText").textContent = "Total: " + cartTotal();
+  }
+  
+  function handleScan() {
+    const box = document.getElementById("scanCode");
+    const code = box.value.trim().toUpperCase();
+  
+    if (code === "") {
+      return;
+    }
+  
+    const message = addToCart(code);
+    document.getElementById("scanMessage").textContent = message;
+  
+    showCart();
+    box.value = "";
+    box.focus();
+  }
+  
+  document.getElementById("scanCode").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      handleScan();
+    }
+  });
+  
+  showCart();
+  // ===== DAY 20: CONFIRM BILL AND RECEIPT =====
+function showReceipt(bill) {
+    let lines = "";
+    for (const l of bill.lines) {
+      lines += `<p>${l.name}: ${l.quantity} x ${l.price} = ${l.quantity * l.price}</p>`;
+    }
+  
+    document.getElementById("receipt").innerHTML =
+      `<h3>Receipt: Bill no ${bill.billNo}</h3>` +
+      `<p>${new Date().toLocaleString()}</p>` +
+      lines +
+      `<p><strong>Total: ${bill.total}</strong></p>`;
+  }
+  
+  function handleConfirm() {
+    if (cart.length === 0) {
+      document.getElementById("scanMessage").textContent = "Cart is empty";
+      return;
+    }
+  
+    confirmBill();
+    const bill = sales[sales.length - 1];
+  
+    showReceipt(bill);
+    showProducts();
+    showSummary();
+    showCart();
+    document.getElementById("scanMessage").textContent = "";
+  }
+  
+  document.getElementById("confirmBtn").addEventListener("click", handleConfirm);
