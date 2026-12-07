@@ -308,3 +308,27 @@ function handleReturn() {
   }
   
   document.getElementById("returnBtn").addEventListener("click", handleReturn);
+  // ===== DAY 24: BARCODE STICKERS =====
+function makeStickers() {
+    const sheet = document.getElementById("stickerSheet");
+    sheet.innerHTML = "";
+  
+    for (const p of products) {
+      const box = document.createElement("div");
+      box.className = "sticker";
+      box.innerHTML = `<div>${p.name} - Rs ${p.price}</div><svg id="bc-${p.code}"></svg>`;
+      sheet.appendChild(box);
+  
+      JsBarcode("#bc-" + p.code, p.code, {
+        format: "CODE128",
+        width: 2,
+        height: 50,
+        displayValue: true
+      });
+    }
+  }
+  
+  document.getElementById("stickerBtn").addEventListener("click", makeStickers);
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });

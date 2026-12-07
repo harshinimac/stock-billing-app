@@ -90,3 +90,25 @@ body {
     padding: 4px 10px;
     font-size: 14px;
   }
+  .sticker {
+    display: inline-block;
+    border: 1px dashed #999999;
+    padding: 8px;
+    margin: 6px;
+    text-align: center;
+    background-color: white;
+  }
+  
+  @media print {
+    body * {
+      visibility: hidden;
+    }
+    #stickerSheet, #stickerSheet * {
+      visibility: visible;
+    }
+    #stickerSheet {
+      position: absolute;
+      left: 0;
+      top: 0;
+    }
+  }
