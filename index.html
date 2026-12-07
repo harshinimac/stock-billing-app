@@ -8,8 +8,10 @@
     <h1>Stock and Billing App</h1>
     <p>My first page.</p>
     <p id="summary"></p>
+
     <div class="layout">
-     <!-- Products table card -->
+
+      <!-- Products table card -->
       <div class="card">
         <h2>Products</h2>
         <table>
@@ -23,6 +25,7 @@
           <tbody id="productRows"></tbody>
         </table>
       </div>
+
       <!-- Add product form card -->
       <div class="card">
         <h2>Add Product</h2>
@@ -43,7 +46,31 @@
         </form>
       </div>
 
+      <!-- Billing card -->
+      <div class="card">
+        <h2>Billing</h2>
+        <label for="scanCode">Scan or type product code:</label><br>
+        <input type="text" id="scanCode" placeholder="e.g. P001">
+        <p id="scanMessage"></p>
+
+        <table>
+          <thead>
+            <tr>
+              <th>Item</th>
+              <th>Price</th>
+              <th>Qty</th>
+              <th>Total</th>
+            </tr>
+          </thead>
+          <tbody id="cartRows"></tbody>
+        </table>
+        <p id="cartTotalText">Total: 0</p>
+        <button type="button" id="confirmBtn">Confirm Bill</button>
+        <div id="receipt"></div>
+      </div>
+
     </div>
+
     <script src="script.js"></script>
   </body>
 </html>
