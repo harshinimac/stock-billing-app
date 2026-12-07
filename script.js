@@ -119,32 +119,28 @@ function saveData() {
   }
   function returnItem(billNo, code, quantity) {
     if (quantity <= 0) {
-      console.log("Return quantity must be at least 1");
-      return;
+      return "Return quantity must be at least 1";
     }
   
     const sale = sales.find((s) => s.billNo === billNo);
     if (sale === undefined) {
-      console.log("Bill not found: " + billNo);
-      return;
+      return "Bill not found: " + billNo;
     }
   
     const line = sale.lines.find((l) => l.code === code);
     if (line === undefined) {
-      console.log("That item was not on bill " + billNo);
-      return;
+      return "That item was not on bill " + billNo;
     }
   
     const canReturn = line.quantity - line.returned;
     if (quantity > canReturn) {
-      console.log(`Only ${canReturn} can be returned`);
-      return;
+      return `Only ${canReturn} can be returned`;
     }
   
     const product = findProduct(code);
     product.stock = product.stock + quantity;
     line.returned = line.returned + quantity;
-    console.log(`Returned ${quantity} x ${line.name}. Refund: ${quantity * line.price}`);
+    return `Returned ${quantity} x ${line.name}. Refund: ${quantity * line.price}`;
   }
   function lowStockProducts(limit) {
     return products.filter((p) => p.stock <= limit);
@@ -296,3 +292,19 @@ function removeLine(code) {
     removeFromCart(code);
     showCart();
   }
+
+  // ===== DAY 23: RETURNS =====
+function handleReturn() {
+    const billNo = Number(document.getElementById("retBill").value);
+    const code = document.getElementById("retCode").value.trim().toUpperCase();
+    const quantity = Number(document.getElementById("retQty").value);
+  
+    const message = returnItem(billNo, code, quantity);
+    document.getElementById("returnMessage").textContent = message;
+  
+    saveData();
+    showProducts();
+    showSummary();
+  }
+  
+  document.getElementById("returnBtn").addEventListener("click", handleReturn);
