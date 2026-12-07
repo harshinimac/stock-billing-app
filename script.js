@@ -1,32 +1,76 @@
-// Day 8
-{
-    console.log("Hello from my shop app");
+// ===== DATA =====
+const products = [
+    { code: "P001", name: "Pen", price: 10, cost: 6, stock: 50 },
+    { code: "P002", name: "Notebook", price: 40, cost: 28, stock: 25 },
+    { code: "P003", name: "Pencil", price: 10, cost: 5, stock: 30 }
+  ];
   
-    const shopName = "My Shop";
-    let itemsSold = 0;
+  let cart = [];
   
-    itemsSold = itemsSold + 5;
-  
-    console.log(shopName);
-    console.log(itemsSold);
+  // ===== FUNCTIONS =====
+  function findProduct(code) {
+    for (const p of products) {
+      if (p.code === code) {
+        return p;
+      }
+    }
+    return null;
   }
   
-  // Day 9: bill calculation
-  {
-    const productName = "Pen";
-    const price = 10;
-    let quantity = 3;
-    const taxPercent = 5;
+  function addToCart(code) {
+    const product = findProduct(code);
+    if (product === null) {
+      console.log("Unknown code: " + code);
+      return;
+    }
   
-    const subtotal = price * quantity;
-    const tax = subtotal * taxPercent / 100;
-    const finalTotal = subtotal + tax;
+    let item = null;
+    for (const c of cart) {
+      if (c.code === code) {
+        item = c;
+      }
+    }
   
-    console.log(`${productName}: ${quantity} x ${price} = ${subtotal}`);
-    console.log(`Tax (${taxPercent}%): ${tax}`);
-    console.log(`Total: ${finalTotal}`);
+    let inCart = 0;
+    if (item !== null) {
+      inCart = item.quantity;
+    }
   
-    // values from form boxes arrive as text, so convert them first
-    const priceFromForm = "10";
-    console.log(Number(priceFromForm) * quantity);
+    if (inCart + 1 > product.stock) {
+      console.log("Not enough stock for " + product.name);
+      return;
+    }
+  
+    if (item === null) {
+      cart.push({ code: product.code, name: product.name, price: product.price, quantity: 1 });
+    } else {
+      item.quantity = item.quantity + 1;
+    }
   }
+  
+  function cartTotal() {
+    let total = 0;
+    for (const c of cart) {
+      total = total + c.price * c.quantity;
+    }
+    return total;
+  }
+  
+  function confirmBill() {
+    for (const c of cart) {
+      const product = findProduct(c.code);
+      product.stock = product.stock - c.quantity;
+    }
+    console.log("Bill total:", cartTotal());
+    cart = [];
+  }
+  
+  // ===== TRY IT (like scanning items) =====
+  addToCart("P001");
+  addToCart("P001");
+  addToCart("P002");
+  addToCart("P009");
+  console.log(cart);
+  console.log("Cart total:", cartTotal());
+  confirmBill();
+  console.log("Pen stock left:", findProduct("P001").stock);
