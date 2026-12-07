@@ -122,19 +122,80 @@ let nextBillNo = 1;
     line.returned = line.returned + quantity;
     console.log(`Returned ${quantity} x ${line.name}. Refund: ${quantity * line.price}`);
   }
+  function lowStockProducts(limit) {
+    return products.filter((p) => p.stock <= limit);
+  }
   
-  // ===== TRY IT (like scanning items) =====
+  function productNames() {
+    return products.map((p) => p.name);
+  }
+  
+  function totalStockValue() {
+    return products.reduce((sum, p) => sum + p.cost * p.stock, 0);
+  }
+  
+  function cartItemCount() {
+    return cart.reduce((sum, c) => sum + c.quantity, 0);
+  }
+  
   // ===== TRY IT =====
+//   addToCart("P001");
+//   addToCart("P001");
+//   addToCart("P002");
+//   console.log("Items in cart:", cartItemCount());   // check before the bill empties the cart
+//   confirmBill();                 // creates bill 1
+  
+//   returnItem(1, "P001", 1);      // OK
+//   returnItem(1, "P001", 2);      // too many
+//   returnItem(1, "P002", 1);      // OK
+//   returnItem(1, "P003", 1);      // not on this bill
+//   returnItem(9, "P001", 1);      // no such bill
+//   console.log("Pen stock:", findProduct("P001").stock);
+  
+//   console.log(lowStockProducts(30));
+//   console.log(productNames());
+//   console.log("Stock value:", totalStockValue());
 
- // ===== TRY IT =====
-addToCart("P001");
-addToCart("P001");
-addToCart("P002");
-confirmBill();                 // creates bill 1
+  // ===== DAY 16: DOM =====
+  function showSummary() {
+    const summary = document.getElementById("summary");
+    summary.textContent = `Products: ${products.length} | Stock value: ${totalStockValue()}`;
+  }
+  
+  showSummary();
 
-returnItem(1, "P001", 1);      // OK
-returnItem(1, "P001", 2);      // too many
-returnItem(1, "P002", 1);      // OK
-returnItem(1, "P003", 1);      // not on this bill
-returnItem(9, "P001", 1);      // no such bill
-console.log("Pen stock:", findProduct("P001").stock);
+function showProducts() {
+    const body = document.getElementById("productRows");
+    body.innerHTML = "";
+  
+    for (const p of products) {
+      body.innerHTML += `<tr><td>${p.name}</td><td>${p.price}</td><td>${p.stock}</td></tr>`;
+    }
+  }
+  
+  showProducts();
+
+  // ===== DAY 18: ADD PRODUCT =====
+function addProduct() {
+    const name = document.getElementById("name").value;
+    const price = Number(document.getElementById("price").value);
+    const cost = Number(document.getElementById("cost").value);
+    const stock = Number(document.getElementById("stock").value);
+  
+    if (name === "" || price <= 0 || cost <= 0) {
+      alert("Please enter a name, selling price and cost price");
+      return;
+    }
+  
+    const code = "P" + String(products.length + 1).padStart(3, "0");
+    products.push({ code: code, name: name, price: price, cost: cost, stock: stock });
+  
+    showProducts();
+  showSummary();
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("cost").value = "";
+    document.getElementById("stock").value = "";
+  }
+  
+  document.getElementById("addBtn").addEventListener("click", addProduct);
