@@ -1,119 +1,134 @@
+/* Page basics */
 body {
-    font-family: Arial, sans-serif;
-    margin: 20px;
-    background-color: #f4f6f8;
-  }
-  
-  h1 {
-    color: #1a3c6e;
-  }
-  
-  h2 {
-    color: #333333;
-  }
-  table {
-    border-collapse: collapse;
-    background-color: white;
-  }
-  
-  th, td {
-    border: 1px solid #cccccc;
-    padding: 8px 14px;
-    text-align: left;
-  }
-  
-  th {
-    background-color: #1a3c6e;
-    color: white;
-  } 
+  font-family: Arial, sans-serif;
+  margin: 20px;
+  background-color: #f4f6f8;
+}
+
+h1 {
+  color: #1a3c6e;
+}
+
+h2 {
+  color: #333333;
+}
+
+/* Tables */
+table {
+  border-collapse: collapse;
+  background-color: white;
+}
+
+th, td {
+  border: 1px solid #cccccc;
+  padding: 8px 14px;
+  text-align: left;
+}
+
+th {
+  background-color: #1a3c6e;
+  color: white;
+}
+
+tr:nth-child(even) td {
+  background-color: #f7f9fc;
+}
+
+tr:hover td {
+  background-color: #eaf1fb;
+}
+
+tr.low td {
+  background-color: #fdecea;
+  color: #b3261e;
+  font-weight: bold;
+}
+
+/* Layout and cards */
+.layout {
+  display: flex;
+  gap: 30px;
+  align-items: flex-start;
+  flex-wrap: wrap;
+}
+
+.card {
+  background-color: white;
+  padding: 20px;
+  border-radius: 8px;
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+.card h2 {
+  margin-top: 0;
+}
+
+/* Inputs and buttons */
+input {
+  padding: 8px;
+  width: 200px;
+  border: 1px solid #cccccc;
+  border-radius: 4px;
+}
+
+input:focus {
+  outline: 2px solid #2a5aa8;
+}
+
+button {
+  background-color: #1a3c6e;
+  color: white;
+  border: none;
+  padding: 10px 24px;
+  border-radius: 4px;
+  font-size: 16px;
+  cursor: pointer;
+}
+
+button:hover {
+  background-color: #2a5aa8;
+}
+
+.small-btn {
+  padding: 4px 10px;
+  font-size: 14px;
+}
+
+/* Receipt */
+#receipt {
+  margin-top: 20px;
+  padding-top: 10px;
+  border-top: 1px dashed #999999;
+}
+
+/* Barcode stickers */
+.sticker {
+  display: inline-block;
+  border: 1px dashed #999999;
+  padding: 8px;
+  margin: 6px;
+  text-align: center;
+  background-color: white;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
   .layout {
-    display: flex;
-    gap: 30px;
-    align-items: flex-start;
-    flex-wrap: wrap;
+    flex-direction: column;
   }
-  
-  .card {
-    background-color: white;
-    padding: 20px;
-    border-radius: 8px;
-    box-shadow: 0 1px 4px rgba(0, 0, 0, 0.15);
+}
+
+/* Printing: show only the sticker sheet */
+@media print {
+  body * {
+    visibility: hidden;
   }
-  
-  .card h2 {
-    margin-top: 0;
+  #stickerSheet, #stickerSheet * {
+    visibility: visible;
   }
-  
-  input {
-    padding: 8px;
-    width: 200px;
-    border: 1px solid #cccccc;
-    border-radius: 4px;
+  #stickerSheet {
+    position: absolute;
+    left: 0;
+    top: 0;
   }
-  
-  button {
-    background-color: #1a3c6e;
-    color: white;
-    border: none;
-    padding: 10px 24px;
-    border-radius: 4px;
-    font-size: 16px;
-    cursor: pointer;
-  }
-  
-  button:hover {
-    background-color: #2a5aa8;
-  }
-  tr:nth-child(even) td {
-    background-color: #f7f9fc;
-  }
-  
-  tr:hover td {
-    background-color: #eaf1fb;
-  }
-  
-  input:focus {
-    outline: 2px solid #2a5aa8;
-  }
-  
-  @media (max-width: 700px) {
-    .layout {
-      flex-direction: column;
-    }
-  }
-  #receipt {
-    margin-top: 20px;
-    padding-top: 10px;
-    border-top: 1px dashed #999999;
-  }
-  .small-btn {
-    padding: 4px 10px;
-    font-size: 14px;
-  }
-  .sticker {
-    display: inline-block;
-    border: 1px dashed #999999;
-    padding: 8px;
-    margin: 6px;
-    text-align: center;
-    background-color: white;
-  }
-  
-  @media print {
-    body * {
-      visibility: hidden;
-    }
-    #stickerSheet, #stickerSheet * {
-      visibility: visible;
-    }
-    #stickerSheet {
-      position: absolute;
-      left: 0;
-      top: 0;
-    }
-  }
-  tr.low td {
-    background-color: #fdecea;
-    color: #b3261e;
-    font-weight: bold;
-  }
+}

@@ -8,9 +8,10 @@ let products = [
   
   let cart = [];
   let sales = [];
-let nextBillNo = 1;
+  let nextBillNo = 1;
+  
   // ===== SAVE AND LOAD =====
-function saveData() {
+  function saveData() {
     localStorage.setItem("products", JSON.stringify(products));
     localStorage.setItem("sales", JSON.stringify(sales));
     localStorage.setItem("nextBillNo", String(nextBillNo));
@@ -34,7 +35,8 @@ function saveData() {
   }
   
   loadData();
-  // ===== FUNCTIONS =====
+  
+  // ===== SHOP LOGIC =====
   function findProduct(code) {
     for (const p of products) {
       if (p.code === code) {
@@ -44,7 +46,7 @@ function saveData() {
     return null;
   }
   
-  function addToCart(code) {
+  function addToCart(code, quantity) {
     const product = findProduct(code);
     if (product === null) {
       return "Unknown code: " + code;
@@ -62,18 +64,19 @@ function saveData() {
       inCart = item.quantity;
     }
   
-    if (inCart + 1 > product.stock) {
-      return "Not enough stock for " + product.name;
+    if (inCart + quantity > product.stock) {
+      return `Not enough stock for ${product.name} (only ${product.stock - inCart} more available)`;
     }
   
     if (item === null) {
-      cart.push({ code: product.code, name: product.name, price: product.price, quantity: 1 });
+      cart.push({ code: product.code, name: product.name, price: product.price, quantity: quantity });
     } else {
-      item.quantity = item.quantity + 1;
+      item.quantity = item.quantity + quantity;
     }
   
     return "";
   }
+  
   function removeFromCart(code) {
     for (let i = 0; i < cart.length; i++) {
       if (cart[i].code === code) {
@@ -84,7 +87,6 @@ function saveData() {
         return;
       }
     }
-    console.log("Not in cart: " + code);
   }
   
   function cartTotal() {
@@ -97,7 +99,6 @@ function saveData() {
   
   function confirmBill() {
     if (cart.length === 0) {
-      console.log("Cart is empty");
       return;
     }
   
@@ -109,14 +110,13 @@ function saveData() {
       const product = findProduct(c.code);
       product.stock = product.stock - c.quantity;
       lines.push({ code: c.code, name: c.name, price: c.price, cost: product.cost, quantity: c.quantity, returned: 0 });
-      console.log(`${c.name}: ${c.quantity} x ${c.price} = ${c.quantity * c.price}`);
     }
   
     const total = cartTotal();
     sales.push({ billNo: billNo, date: new Date().toLocaleString(), lines: lines, total: total });
-    console.log("Bill no:", billNo, "Total:", total);
     cart = [];
   }
+  
   function returnItem(billNo, code, quantity) {
     if (quantity <= 0) {
       return "Return quantity must be at least 1";
@@ -142,6 +142,8 @@ function saveData() {
     line.returned = line.returned + quantity;
     return `Returned ${quantity} x ${line.name}. Refund: ${quantity * line.price}`;
   }
+  
+  // ===== HELPER FUNCTIONS =====
   function lowStockProducts(limit) {
     return products.filter((p) => p.stock <= limit);
   }
@@ -158,32 +160,12 @@ function saveData() {
     return cart.reduce((sum, c) => sum + c.quantity, 0);
   }
   
-  // ===== TRY IT =====
-//   addToCart("P001");
-//   addToCart("P001");
-//   addToCart("P002");
-//   console.log("Items in cart:", cartItemCount());   // check before the bill empties the cart
-//   confirmBill();                 // creates bill 1
-  
-//   returnItem(1, "P001", 1);      // OK
-//   returnItem(1, "P001", 2);      // too many
-//   returnItem(1, "P002", 1);      // OK
-//   returnItem(1, "P003", 1);      // not on this bill
-//   returnItem(9, "P001", 1);      // no such bill
-//   console.log("Pen stock:", findProduct("P001").stock);
-  
-//   console.log(lowStockProducts(30));
-//   console.log(productNames());
-//   console.log("Stock value:", totalStockValue());
-
-  // ===== DAY 16: DOM =====
+  // ===== SHOW THINGS ON THE PAGE =====
   function showSummary() {
     const summary = document.getElementById("summary");
     summary.textContent = `Products: ${products.length} | Stock value: ${totalStockValue()}`;
   }
   
-  showSummary();
-
   function showProducts() {
     const body = document.getElementById("productRows");
     body.innerHTML = "";
@@ -197,70 +179,18 @@ function saveData() {
     }
   }
   
-  showProducts();
-
-  // ===== DAY 18: ADD PRODUCT =====
-function addProduct() {
-    const name = document.getElementById("name").value;
-    const price = Number(document.getElementById("price").value);
-    const cost = Number(document.getElementById("cost").value);
-    const stock = Number(document.getElementById("stock").value);
-  
-    if (name === "" || price <= 0 || cost <= 0 || stock < 0)  {
-      alert("Please enter a name, selling price and cost price");
-      return;
-    }
-  
-    const code = "P" + String(products.length + 1).padStart(3, "0");
-    products.push({ code: code, name: name, price: price, cost: cost, stock: stock });
-    
-  saveData();
-    showProducts();
-  showSummary();
-    document.getElementById("name").value = "";
-    document.getElementById("price").value = "";
-    document.getElementById("cost").value = "";
-    document.getElementById("stock").value = "";
-  }
-  
-  document.getElementById("addBtn").addEventListener("click", addProduct);
-  // ===== DAY 19: SCAN AND CART =====
-function showCart() {
+  function showCart() {
     const body = document.getElementById("cartRows");
     body.innerHTML = "";
   
     for (const c of cart) {
-        body.innerHTML += `<tr><td>${c.name}</td><td>${c.price}</td><td>${c.quantity}</td><td>${c.price * c.quantity}</td><td><button class="small-btn" onclick="removeLine('${c.code}')">Remove 1</button></td></tr>`;
+      body.innerHTML += `<tr><td>${c.name}</td><td>${c.price}</td><td>${c.quantity}</td><td>${c.price * c.quantity}</td><td><button class="small-btn" onclick="removeLine('${c.code}')">Remove 1</button></td></tr>`;
     }
   
     document.getElementById("cartTotalText").textContent = "Total: " + cartTotal();
   }
   
-  function handleScan() {
-    const box = document.getElementById("scanCode");
-    const code = box.value.trim().toUpperCase();
-  
-    if (code === "") {
-      return;
-    }
-  
-    const message = addToCart(code);
-    document.getElementById("scanMessage").textContent = message;
-  
-    showCart();
-    box.value = "";
-    box.focus();
-  }
-  
-  document.getElementById("scanCode").addEventListener("keydown", function (event) {
-    if (event.key === "Enter") {
-      handleScan();
-    }
-  });
-  
-  showCart();
-  // ===== DAY 20: CONFIRM BILL AND RECEIPT =====
-function showReceipt(bill) {
+  function showReceipt(bill) {
     let lines = "";
     for (const l of bill.lines) {
       lines += `<p>${l.name}: ${l.quantity} x ${l.price} = ${l.quantity * l.price}</p>`;
@@ -268,79 +198,12 @@ function showReceipt(bill) {
   
     document.getElementById("receipt").innerHTML =
       `<h3>Receipt: Bill no ${bill.billNo}</h3>` +
-      `<p>${new Date().toLocaleString()}</p>` +
+      `<p>${bill.date}</p>` +
       lines +
       `<p><strong>Total: ${bill.total}</strong></p>`;
   }
   
-  function handleConfirm() {
-    if (cart.length === 0) {
-      document.getElementById("scanMessage").textContent = "Cart is empty";
-      return;
-    }
-  
-    confirmBill();
-    saveData();
-    const bill = sales[sales.length - 1];
-  
-    showReceipt(bill);
-    showProducts();
-    showSummary();
-    showSales();
-    showCart();
-    document.getElementById("scanMessage").textContent = "";
-  }
-  
-  document.getElementById("confirmBtn").addEventListener("click", handleConfirm);
-  // ===== DAY 22: REMOVE FROM CART =====
-function removeLine(code) {
-    removeFromCart(code);
-    showCart();
-  }
-
-  // ===== DAY 23: RETURNS =====
-function handleReturn() {
-    const billNo = Number(document.getElementById("retBill").value);
-    const code = document.getElementById("retCode").value.trim().toUpperCase();
-    const quantity = Number(document.getElementById("retQty").value);
-  
-    const message = returnItem(billNo, code, quantity);
-    document.getElementById("returnMessage").textContent = message;
-  
-    saveData();
-    showProducts();
-    showSummary();
-    showSales();
-  }
-  
-  document.getElementById("returnBtn").addEventListener("click", handleReturn);
-  // ===== DAY 24: BARCODE STICKERS =====
-function makeStickers() {
-    const sheet = document.getElementById("stickerSheet");
-    sheet.innerHTML = "";
-  
-    for (const p of products) {
-      const box = document.createElement("div");
-      box.className = "sticker";
-      box.innerHTML = `<div>${p.name} - Rs ${p.price}</div><svg id="bc-${p.code}"></svg>`;
-      sheet.appendChild(box);
-  
-      JsBarcode("#bc-" + p.code, p.code, {
-        format: "CODE128",
-        width: 2,
-        height: 50,
-        displayValue: true
-      });
-    }
-  }
-  
-  document.getElementById("stickerBtn").addEventListener("click", makeStickers);
-  document.getElementById("printBtn").addEventListener("click", function () {
-    window.print();
-  });
-
-  // ===== DAY 25: SALES HISTORY AND PROFIT =====
-function showSales() {
+  function showSales() {
     const body = document.getElementById("salesRows");
     body.innerHTML = "";
   
@@ -375,4 +238,136 @@ function showSales() {
       `Bills: ${sales.length} | Sales: ${revenue} | Profit: ${profit}`;
   }
   
+  // ===== WHAT THE BUTTONS DO =====
+  function addProduct() {
+    const name = document.getElementById("name").value;
+    const price = Number(document.getElementById("price").value);
+    const cost = Number(document.getElementById("cost").value);
+    const stock = Number(document.getElementById("stock").value);
+  
+    if (name === "" || price <= 0 || cost <= 0 || stock < 0) {
+      alert("Please enter a name, selling price, cost price and a stock of 0 or more");
+      return;
+    }
+  
+    const code = "P" + String(products.length + 1).padStart(3, "0");
+    products.push({ code: code, name: name, price: price, cost: cost, stock: stock });
+    saveData();
+  
+    showProducts();
+    showSummary();
+  
+    document.getElementById("name").value = "";
+    document.getElementById("price").value = "";
+    document.getElementById("cost").value = "";
+    document.getElementById("stock").value = "";
+  }
+  
+  function handleScan() {
+    const box = document.getElementById("scanCode");
+    const qtyBox = document.getElementById("scanQty");
+    const code = box.value.trim().toUpperCase();
+  
+    let quantity = Math.floor(Number(qtyBox.value));
+    if (isNaN(quantity) || quantity < 1) {
+      quantity = 1;
+    }
+  
+    if (code === "") {
+      document.getElementById("scanMessage").textContent = "Type or scan a product code first";
+      box.focus();
+      return;
+    }
+  
+    const message = addToCart(code, quantity);
+    document.getElementById("scanMessage").textContent = message;
+  
+    showCart();
+    box.value = "";
+    qtyBox.value = 1;
+    box.focus();
+  }
+  
+  function removeLine(code) {
+    removeFromCart(code);
+    showCart();
+  }
+  
+  function handleConfirm() {
+    if (cart.length === 0) {
+      document.getElementById("scanMessage").textContent = "Cart is empty";
+      return;
+    }
+  
+    confirmBill();
+    saveData();
+    const bill = sales[sales.length - 1];
+  
+    showReceipt(bill);
+    showProducts();
+    showSummary();
+    showSales();
+    showCart();
+    document.getElementById("scanMessage").textContent = "";
+  }
+  
+  function handleReturn() {
+    const billNo = Number(document.getElementById("retBill").value);
+    const code = document.getElementById("retCode").value.trim().toUpperCase();
+    const quantity = Number(document.getElementById("retQty").value);
+  
+    const message = returnItem(billNo, code, quantity);
+    document.getElementById("returnMessage").textContent = message;
+  
+    saveData();
+    showProducts();
+    showSummary();
+    showSales();
+  }
+  
+  function makeStickers() {
+    const sheet = document.getElementById("stickerSheet");
+    sheet.innerHTML = "";
+  
+    for (const p of products) {
+      const box = document.createElement("div");
+      box.className = "sticker";
+      box.innerHTML = `<div>${p.name} - Rs ${p.price}</div><svg id="bc-${p.code}"></svg>`;
+      sheet.appendChild(box);
+  
+      JsBarcode("#bc-" + p.code, p.code, {
+        format: "CODE128",
+        width: 2,
+        height: 50,
+        displayValue: true
+      });
+    }
+  }
+  
+  // ===== CONNECT THE BUTTONS =====
+  document.getElementById("addBtn").addEventListener("click", addProduct);
+  
+  document.getElementById("scanCode").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      handleScan();
+    }
+  });
+  
+  document.getElementById("scanQty").addEventListener("keydown", function (event) {
+    if (event.key === "Enter") {
+      handleScan();
+    }
+  });
+  
+  document.getElementById("confirmBtn").addEventListener("click", handleConfirm);
+  document.getElementById("returnBtn").addEventListener("click", handleReturn);
+  document.getElementById("stickerBtn").addEventListener("click", makeStickers);
+  document.getElementById("printBtn").addEventListener("click", function () {
+    window.print();
+  });
+  
+  // ===== START: DRAW THE PAGE =====
+  showSummary();
+  showProducts();
+  showCart();
   showSales();

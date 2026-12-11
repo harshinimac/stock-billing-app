@@ -1,12 +1,12 @@
 <!DOCTYPE html>
 <html>
   <head>
-    <title>My Shop</title>
+    <title>Stock and Billing App</title>
     <link rel="stylesheet" href="style.css">
   </head>
   <body>
     <h1>Stock and Billing App</h1>
-    <p>My first page.</p>
+    <p>Scan products, make bills, track stock and profit.</p>
     <p id="summary"></p>
 
     <div class="layout">
@@ -51,6 +51,9 @@
         <h2>Billing</h2>
         <label for="scanCode">Scan or type product code:</label><br>
         <input type="text" id="scanCode" placeholder="e.g. P001">
+        <br><br>
+        <label for="scanQty">Quantity:</label><br>
+        <input type="number" id="scanQty" value="1" min="1">
         <p id="scanMessage"></p>
 
         <table>
@@ -93,22 +96,24 @@
         <button type="button" id="printBtn">Print stickers</button>
         <div id="stickerSheet"></div>
       </div>
-         <!-- Sales history card -->
-         <div class="card">
-          <h2>Sales History</h2>
-          <p id="salesSummary"></p>
-          <table>
-            <thead>
-              <tr>
-                <th>Bill</th>
-                <th>Date</th>
-                <th>Total</th>
-                <th>Refunded</th>
-              </tr>
-            </thead>
-            <tbody id="salesRows"></tbody>
-          </table>
-        </div>
+
+      <!-- Sales history card -->
+      <div class="card">
+        <h2>Sales History</h2>
+        <p id="salesSummary"></p>
+        <table>
+          <thead>
+            <tr>
+              <th>Bill</th>
+              <th>Date</th>
+              <th>Total</th>
+              <th>Refunded</th>
+            </tr>
+          </thead>
+          <tbody id="salesRows"></tbody>
+        </table>
+      </div>
+
     </div>
 
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jsbarcode/3.11.6/JsBarcode.all.min.js"></script>
