@@ -184,12 +184,16 @@ function saveData() {
   
   showSummary();
 
-function showProducts() {
+  function showProducts() {
     const body = document.getElementById("productRows");
     body.innerHTML = "";
   
     for (const p of products) {
-      body.innerHTML += `<tr><td>${p.name}</td><td>${p.price}</td><td>${p.stock}</td></tr>`;
+      let rowClass = "";
+      if (p.stock <= 5) {
+        rowClass = "low";
+      }
+      body.innerHTML += `<tr class="${rowClass}"><td>${p.name}</td><td>${p.price}</td><td>${p.stock}</td></tr>`;
     }
   }
   
@@ -202,7 +206,7 @@ function addProduct() {
     const cost = Number(document.getElementById("cost").value);
     const stock = Number(document.getElementById("stock").value);
   
-    if (name === "" || price <= 0 || cost <= 0) {
+    if (name === "" || price <= 0 || cost <= 0 || stock < 0)  {
       alert("Please enter a name, selling price and cost price");
       return;
     }
