@@ -108,12 +108,12 @@ function saveData() {
     for (const c of cart) {
       const product = findProduct(c.code);
       product.stock = product.stock - c.quantity;
-      lines.push({ code: c.code, name: c.name, price: c.price, quantity: c.quantity, returned: 0 });
+      lines.push({ code: c.code, name: c.name, price: c.price, cost: product.cost, quantity: c.quantity, returned: 0 });
       console.log(`${c.name}: ${c.quantity} x ${c.price} = ${c.quantity * c.price}`);
     }
   
     const total = cartTotal();
-    sales.push({ billNo: billNo, lines: lines, total: total });
+    sales.push({ billNo: billNo, date: new Date().toLocaleString(), lines: lines, total: total });
     console.log("Bill no:", billNo, "Total:", total);
     cart = [];
   }
@@ -282,6 +282,7 @@ function showReceipt(bill) {
     showReceipt(bill);
     showProducts();
     showSummary();
+    showSales();
     showCart();
     document.getElementById("scanMessage").textContent = "";
   }
@@ -305,6 +306,7 @@ function handleReturn() {
     saveData();
     showProducts();
     showSummary();
+    showSales();
   }
   
   document.getElementById("returnBtn").addEventListener("click", handleReturn);
@@ -332,3 +334,41 @@ function makeStickers() {
   document.getElementById("printBtn").addEventListener("click", function () {
     window.print();
   });
+
+  // ===== DAY 25: SALES HISTORY AND PROFIT =====
+function showSales() {
+    const body = document.getElementById("salesRows");
+    body.innerHTML = "";
+  
+    let revenue = 0;
+    let profit = 0;
+  
+    for (let i = sales.length - 1; i >= 0; i--) {
+      const s = sales[i];
+      let refunded = 0;
+  
+      for (const l of s.lines) {
+        const kept = l.quantity - l.returned;
+        let cost = l.cost;
+        if (cost === undefined) {
+          cost = findProduct(l.code).cost;
+        }
+  
+        refunded = refunded + l.returned * l.price;
+        revenue = revenue + kept * l.price;
+        profit = profit + kept * (l.price - cost);
+      }
+  
+      let date = s.date;
+      if (date === undefined) {
+        date = "-";
+      }
+  
+      body.innerHTML += `<tr><td>${s.billNo}</td><td>${date}</td><td>${s.total}</td><td>${refunded}</td></tr>`;
+    }
+  
+    document.getElementById("salesSummary").textContent =
+      `Bills: ${sales.length} | Sales: ${revenue} | Profit: ${profit}`;
+  }
+  
+  showSales();
