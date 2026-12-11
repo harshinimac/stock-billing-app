@@ -323,6 +323,45 @@ let products = [
     showProducts();
     showSummary();
     showSales();
+    if (message.startsWith("Returned")) {
+        showBill();
+      }
+  }
+  function showBill() {
+    const billNo = Number(document.getElementById("retBill").value);
+    const view = document.getElementById("billView");
+  
+    if (billNo <= 0) {
+      view.innerHTML = "<p>Enter a bill number</p>";
+      return;
+    }
+  
+    const sale = sales.find((s) => s.billNo === billNo);
+    if (sale === undefined) {
+      view.innerHTML = "<p>Bill not found: " + billNo + "</p>";
+      return;
+    }
+  
+    let date = sale.date;
+    if (date === undefined) {
+      date = "-";
+    }
+  
+    let rows = "";
+    for (const l of sale.lines) {
+      const left = l.quantity - l.returned;
+      rows += `<tr><td>${l.code}</td><td>${l.name}</td><td>${l.price}</td><td>${l.quantity}</td><td>${l.returned}</td><td>${left}</td><td><button class="small-btn" onclick="pickReturn('${l.code}')">Return</button></td></tr>`;
+    }
+  
+    view.innerHTML =
+      `<p>Bill ${sale.billNo} | ${date} | Total ${sale.total}</p>` +
+      `<table><thead><tr><th>Code</th><th>Item</th><th>Price</th><th>Sold</th><th>Returned</th><th>Left</th><th></th></tr></thead><tbody>${rows}</tbody></table>`;
+  }
+  
+  function pickReturn(code) {
+    document.getElementById("retCode").value = code;
+    document.getElementById("retQty").value = 1;
+    document.getElementById("retQty").focus();
   }
   
   function makeStickers() {
@@ -365,6 +404,13 @@ let products = [
   document.getElementById("printBtn").addEventListener("click", function () {
     window.print();
   });
+  document.getElementById("showBillBtn").addEventListener("click", showBill);
+
+document.getElementById("retBill").addEventListener("keydown", function (event) {
+  if (event.key === "Enter") {
+    showBill();
+  }
+});
   
   // ===== START: DRAW THE PAGE =====
   showSummary();

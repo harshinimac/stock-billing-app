@@ -74,20 +74,24 @@
       </div>
 
       <!-- Returns card -->
-      <div class="card">
-        <h2>Returns</h2>
-        <label for="retBill">Bill number:</label><br>
-        <input type="number" id="retBill"><br><br>
-
-        <label for="retCode">Product code:</label><br>
-        <input type="text" id="retCode" placeholder="e.g. P001"><br><br>
-
-        <label for="retQty">Quantity:</label><br>
-        <input type="number" id="retQty" value="1"><br><br>
-
-        <button type="button" id="returnBtn">Return Item</button>
-        <p id="returnMessage"></p>
-      </div>
+           <!-- Returns card -->
+           <div class="card">
+            <h2>Returns</h2>
+            <label for="retBill">Bill number:</label><br>
+            <input type="number" id="retBill">
+            <button type="button" id="showBillBtn">Show bill</button>
+            <div id="billView"></div>
+            <br>
+    
+            <label for="retCode">Product code:</label><br>
+            <input type="text" id="retCode" placeholder="e.g. P001"><br><br>
+    
+            <label for="retQty">Quantity:</label><br>
+            <input type="number" id="retQty" value="1"><br><br>
+    
+            <button type="button" id="returnBtn">Return Item</button>
+            <p id="returnMessage"></p>
+          </div>
 
       <!-- Stickers card -->
       <div class="card">
